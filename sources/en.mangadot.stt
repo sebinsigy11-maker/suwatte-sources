@@ -1,0 +1,395 @@
+"use httpclient";
+var global = globalThis;
+"use strict";
+var SourcePackage = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __esm = (fn, res) => function __init() {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  };
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+
+  // node_modules/esbuild-plugins-node-modules-polyfill/globals/process.js
+  var init_process = __esm({
+    "node_modules/esbuild-plugins-node-modules-polyfill/globals/process.js"() {
+    }
+  });
+
+  // node_modules/esbuild-plugins-node-modules-polyfill/globals/Buffer.js
+  var init_Buffer = __esm({
+    "node_modules/esbuild-plugins-node-modules-polyfill/globals/Buffer.js"() {
+    }
+  });
+
+  // node_modules/@suwatte/toolchain/dist/runtime/index.js
+  var require_runtime = __commonJS({
+    "node_modules/@suwatte/toolchain/dist/runtime/index.js"(exports) {
+      "use strict";
+      init_Buffer();
+      init_process();
+      Object.defineProperty(exports, "__esModule", { value: true });
+      exports.instantiateSource = exports.buildVariantMetadata = exports.readSourceVariants = exports.readSourceInfo = exports.normalizeSourceEntry = exports.resolveDefaultExport = void 0;
+      var resolveDefaultExport = (sourceModule) => {
+        const value = sourceModule;
+        const resolved = typeof value === "object" && value !== null && "default" in value ? value.default : value;
+        if (typeof resolved !== "function" || !("info" in resolved)) {
+          throw new Error("Default export must be a class with a static 'info' property");
+        }
+        return resolved;
+      };
+      exports.resolveDefaultExport = resolveDefaultExport;
+      exports.normalizeSourceEntry = exports.resolveDefaultExport;
+      var readSourceInfo = (cls) => {
+        const info = cls.info;
+        if (!info || typeof info !== "object" || !info.id) {
+          throw new Error("Source class must have a static 'info' property with at least an 'id'");
+        }
+        return info;
+      };
+      exports.readSourceInfo = readSourceInfo;
+      var readSourceVariants = (cls) => {
+        const variants = cls.variants;
+        if (Array.isArray(variants) && variants.length > 0) {
+          return variants;
+        }
+        return [
+          {
+            id: cls.info.id,
+            name: cls.info.name,
+            languages: cls.info.languages
+          }
+        ];
+      };
+      exports.readSourceVariants = readSourceVariants;
+      var buildVariantMetadata = (info, variant) => {
+        var _a, _b, _c;
+        return {
+          ...info,
+          id: (_a = variant.id) != null ? _a : info.id,
+          name: (_b = variant.name) != null ? _b : info.name,
+          languages: (_c = variant.languages) != null ? _c : info.languages
+        };
+      };
+      exports.buildVariantMetadata = buildVariantMetadata;
+      var instantiateSource = (cls, variant) => {
+        return new cls(variant == null ? void 0 : variant.args);
+      };
+      exports.instantiateSource = instantiateSource;
+    }
+  });
+
+  // __temp__/common.js
+  var require_common = __commonJS({
+    "__temp__/common.js"(exports) {
+      "use strict";
+      init_Buffer();
+      init_process();
+      Object.defineProperty(exports, "__esModule", { value: true });
+      exports.SiteError = exports.providers = exports.date = exports.pageResult = exports.home = exports.sourceInfo = exports.kind = exports.status = exports.hasAdult = exports.rating = exports.credits = exports.tags = exports.strings = exports.num = exports.pathId = exports.id = exports.str = exports.rows = exports.row = void 0;
+      exports.url = url;
+      exports.chapterList = chapterList;
+      exports.imagePages = imagePages;
+      exports.client = client;
+      exports.checked = checked;
+      exports.json = json;
+      exports.requireTitle = requireTitle;
+      var row = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+      exports.row = row;
+      var rows = (v) => Array.isArray(v) ? v.map(exports.row).filter((x) => Object.keys(x).length > 0) : [];
+      exports.rows = rows;
+      var str = (v) => typeof v === "string" ? v.trim() : typeof v === "number" && Number.isFinite(v) ? String(v) : "";
+      exports.str = str;
+      var id = (v) => (0, exports.str)(v);
+      exports.id = id;
+      var pathId = (v) => {
+        if (!v || v.length > 300 || /[\/\\?#]/.test(v))
+          throw new Error("Invalid source identifier");
+        return encodeURIComponent(v);
+      };
+      exports.pathId = pathId;
+      var num = (v) => {
+        const n = (0, exports.str)(v);
+        return n && Number.isFinite(Number(n)) && Number(n) >= 0 ? Number(n) : void 0;
+      };
+      exports.num = num;
+      function url(v, base) {
+        const value = (0, exports.str)(v);
+        if (!value)
+          return "";
+        try {
+          const u = new URL(value, base + "/");
+          return (u.protocol === "https:" || u.protocol === "http:") && !u.username && !u.password ? u.href : "";
+        } catch {
+          return "";
+        }
+      }
+      var strings = (v) => {
+        if (Array.isArray(v))
+          return v.map((x) => {
+            var _a, _b;
+            return (0, exports.str)((_b = (_a = (0, exports.row)(x).name) != null ? _a : (0, exports.row)(x).title) != null ? _b : x);
+          }).filter(Boolean);
+        const s = (0, exports.str)(v);
+        if (!s)
+          return [];
+        if (s.startsWith("["))
+          try {
+            return (0, exports.strings)(JSON.parse(s));
+          } catch {
+          }
+        return s.split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean);
+      };
+      exports.strings = strings;
+      var tags = (v) => [...new Set((0, exports.strings)(v))].map((x) => ({ id: x, title: x }));
+      exports.tags = tags;
+      var credits = (authors, artists) => [
+        ...(0, exports.strings)(authors).map((name) => ({ name, role: "Author" })),
+        ...(0, exports.strings)(artists).map((name) => ({ name, role: "Artist" }))
+      ];
+      exports.credits = credits;
+      var rating = (v) => {
+        const x = (0, exports.str)(v).toLowerCase();
+        if (/^(safe|everyone|general|all ages|g|0)$/.test(x))
+          return 0;
+        if (/^(suggestive|teen|pg-13|1)$/.test(x))
+          return 1;
+        if (/^(mature|adult|explicit|erotica|pornographic|hentai|18\+|r18|2)$/.test(x))
+          return 2;
+        return 3;
+      };
+      exports.rating = rating;
+      var hasAdult = (v) => (0, exports.strings)(v).some((x) => /\b(adult|smut|hentai|erotica|ecchi|mature|sexual violence)\b|(?:^|\W)18\+(?:$|\W)/i.test(x));
+      exports.hasAdult = hasAdult;
+      var status = (v) => {
+        const x = (0, exports.str)(v).toLowerCase();
+        return /ongoing|releasing|publishing/.test(x) ? 1 : /complet|finish|ended/.test(x) ? 2 : /cancel|discontinued/.test(x) ? 3 : /hiatus|paused/.test(x) ? 4 : 0;
+      };
+      exports.status = status;
+      var kind = (v) => {
+        const x = (0, exports.str)(v).toLowerCase();
+        return /manhwa|^kr$|korean/.test(x) ? 2 : /manhua|^cn$|chinese/.test(x) ? 1 : 0;
+      };
+      exports.kind = kind;
+      var sourceInfo = (id2, name, website) => ({
+        id: id2,
+        name,
+        website,
+        version: 1,
+        languages: ["en"],
+        rating: 3,
+        minSupportedAppVersion: "7.2.1"
+      });
+      exports.sourceInfo = sourceInfo;
+      var home = () => ({ feeds: [{ id: "latest", title: "Latest updates", content: { list: { key: "latest", disableSorting: true } } }] });
+      exports.home = home;
+      var pageResult = (items, meta, page, rawCount, limit) => {
+        var _a, _b, _c;
+        const last = (0, exports.num)((_c = (_b = (_a = meta.total_pages) != null ? _a : meta.totalPages) != null ? _b : meta.last_page) != null ? _c : meta.lastPage);
+        return { items, isLastPage: last !== void 0 ? page >= last : rawCount < limit };
+      };
+      exports.pageResult = pageResult;
+      var date = (v) => {
+        const s = (0, exports.str)(v);
+        if (!s)
+          return;
+        const d = new Date(s);
+        return Number.isNaN(d.getTime()) ? void 0 : d;
+      };
+      exports.date = date;
+      function chapterList(items) {
+        const seen = /* @__PURE__ */ new Set();
+        return items.filter((x) => x.id && !seen.has(x.id) && !!seen.add(x.id)).sort((a, b) => {
+          var _a, _b, _c, _d;
+          return b.number - a.number || ((_b = (_a = b.date) == null ? void 0 : _a.getTime()) != null ? _b : 0) - ((_d = (_c = a.date) == null ? void 0 : _c.getTime()) != null ? _d : 0);
+        }).map((x, index) => ({ ...x, index }));
+      }
+      var providers = (v) => (0, exports.strings)(v).map((name) => ({ id: name, name, links: [] }));
+      exports.providers = providers;
+      function imagePages(v, base) {
+        if (!Array.isArray(v))
+          throw new Error("The website did not return a page list");
+        const pages = v.map((x) => {
+          var _a, _b;
+          return url((_b = (_a = (0, exports.row)(x).url) != null ? _a : (0, exports.row)(x).src) != null ? _b : x, base);
+        }).filter(Boolean).map((url2) => ({ url: url2 }));
+        if (!pages.length)
+          throw new Error("No publicly available pages were returned");
+        return pages;
+      }
+      var SiteError = class extends Error {
+        constructor(status2, message) {
+          super(message);
+          __publicField(this, "status");
+          this.status = status2;
+        }
+      };
+      exports.SiteError = SiteError;
+      function client(base) {
+        return new HttpClient({ baseUrl: base, headers: { Accept: "application/json", Referer: base + "/" }, timeout: 25e3, rateLimit: { permits: 2, period: 1 }, validateStatus: () => true });
+      }
+      async function checked(response) {
+        if (!response.ok)
+          throw new SiteError(response.status, "Website request failed (HTTP " + response.status + ")");
+        return response;
+      }
+      async function json(response) {
+        await checked(response);
+        return response.json();
+      }
+      function requireTitle(item, field) {
+        if (!(0, exports.str)(item[field]))
+          throw new Error("The website title response has changed");
+        return item;
+      }
+    }
+  });
+
+  // __temp__/sources/en.mangadot/index.js
+  var require_en = __commonJS({
+    "__temp__/sources/en.mangadot/index.js"(exports) {
+      "use strict";
+      "use httpclient";
+      init_Buffer();
+      init_process();
+      Object.defineProperty(exports, "__esModule", { value: true });
+      exports.decodeData = decodeData;
+      var common_js_1 = require_common();
+      var BASE = "https://mangadot.net";
+      var isAdult = (x) => x.is_blurworthy === true || x.is_blurworthy === 1 || (0, common_js_1.rating)(x.content_rating) === 2 || (0, common_js_1.hasAdult)(x.genres);
+      function item(x) {
+        var _a;
+        const key = (0, common_js_1.id)((_a = x.manga_id) != null ? _a : x.id);
+        return { id: key, title: (0, common_js_1.str)(x.title), coverImage: (0, common_js_1.url)(x.photo, BASE), webUrl: BASE + "/manga/" + encodeURIComponent(key), rating: isAdult(x) ? 2 : (0, common_js_1.rating)(x.content_rating) };
+      }
+      function decodeData(raw) {
+        const lines = raw.trim().split(/\r?\n/);
+        const table = JSON.parse(lines[0]);
+        if (!Array.isArray(table))
+          return table;
+        const pending = /* @__PURE__ */ new Map();
+        for (const line of lines.slice(1)) {
+          const m = /^P(\d+):(.+)$/.exec(line);
+          if (!m)
+            continue;
+          const value = JSON.parse(m[2]);
+          if (Array.isArray(value)) {
+            pending.set(Number(m[1]), table.length);
+            table.push(...value);
+          } else if (typeof value === "number")
+            pending.set(Number(m[1]), value);
+        }
+        const active = /* @__PURE__ */ new Set();
+        const cache = /* @__PURE__ */ new Map();
+        function get(i) {
+          var _a;
+          if (!Number.isInteger(i) || i < 0 || i >= table.length || active.has(i))
+            return void 0;
+          if (cache.has(i))
+            return cache.get(i);
+          active.add(i);
+          const v = table[i];
+          let out;
+          if (Array.isArray(v)) {
+            if (v[0] === "P")
+              out = get((_a = pending.get(Number(v[1]))) != null ? _a : -1);
+            else if (v[0] === "Z")
+              out = get(Number(v[1]));
+            else
+              out = v.map((x) => typeof x === "number" ? get(x) : x);
+          } else if (v && typeof v === "object") {
+            const o = /* @__PURE__ */ Object.create(null);
+            for (const [k, x] of Object.entries(v)) {
+              const name = k.startsWith("_") ? get(Number(k.slice(1))) : k;
+              if (typeof name === "string" && !["__proto__", "constructor", "prototype"].includes(name))
+                o[name] = typeof x === "number" ? get(x) : x;
+            }
+            out = o;
+          } else
+            out = v;
+          active.delete(i);
+          cache.set(i, out);
+          return out;
+        }
+        return get(0);
+      }
+      var MangaDot = class {
+        constructor() {
+          __publicField(this, "api", (0, common_js_1.client)(BASE));
+        }
+        getConfiguration() {
+          return { imageReferer: BASE + "/", urlHosts: ["mangadot.net"] };
+        }
+        async getHomePage() {
+          return (0, common_js_1.home)();
+        }
+        async getItemList(_request, page) {
+          return this.getSearchResults({}, page);
+        }
+        async getSearchResults(request, page) {
+          var _a, _b, _c, _d, _e, _f, _g;
+          const query = (_b = (_a = request.query) == null ? void 0 : _a.trim()) != null ? _b : "";
+          const data = (0, common_js_1.row)(await (0, common_js_1.json)(await this.api.get("/api/search", { params: { lang: "en", search: query, page, limit: 56, adult: 0, ...!query ? { sortBy: "latest" } : {} } })));
+          const list = (0, common_js_1.rows)((_d = (_c = data.manga_list) != null ? _c : data.results) != null ? _d : data.mangaList);
+          if (!Array.isArray((_f = (_e = data.manga_list) != null ? _e : data.results) != null ? _f : data.mangaList))
+            throw new Error("MangaDot search response has changed");
+          return (0, common_js_1.pageResult)(list.filter((x) => !isAdult(x)).map(item).filter((x) => x.id && x.title), (0, common_js_1.row)((_g = data.pagination) != null ? _g : data), page, list.length, 56);
+        }
+        async getContent(contentId) {
+          var _a, _b, _c, _d;
+          const key = (0, common_js_1.pathId)(contentId);
+          const response = await (0, common_js_1.checked)(await this.api.get("/manga/" + key + ".data", { params: { _routes: "pages/MangaDetailPage" }, headers: { Accept: "text/x-script, application/json" } }));
+          const root = (0, common_js_1.row)(decodeData(await response.text()));
+          const data = (0, common_js_1.row)((_b = (_a = (0, common_js_1.row)(root["pages/MangaDetailPage"]).data) != null ? _a : root.data) != null ? _b : root);
+          const x = (0, common_js_1.requireTitle)((0, common_js_1.row)((_c = (0, common_js_1.row)(data.mangaData).manga) != null ? _c : data.manga), "title");
+          if (isAdult(x))
+            throw new Error("This title is excluded by the source's content filter");
+          const i = item({ ...x, id: contentId });
+          return { title: i.title, coverImage: (_d = i.coverImage) != null ? _d : "", rating: i.rating, webUrl: i.webUrl, summary: (0, common_js_1.str)(x.description), status: (0, common_js_1.status)(x.status), contentType: (0, common_js_1.kind)(x.country_of_origin), genres: (0, common_js_1.tags)(x.genres), additionalTitles: (0, common_js_1.strings)(x.alt_titles), credits: (0, common_js_1.credits)(x.authors, x.artists) };
+        }
+        async getChapters(contentId) {
+          const data = await (0, common_js_1.json)(await this.api.get("/api/manga/" + (0, common_js_1.pathId)(contentId) + "/chapters/list", { params: { lang: "en" } }));
+          const list = Array.isArray(data) ? data : (0, common_js_1.row)(data).chapters;
+          if (!Array.isArray(list))
+            throw new Error("MangaDot chapter response has changed");
+          return (0, common_js_1.chapterList)((0, common_js_1.rows)(list).filter((x) => x.id && (!x.language || ["en", "eng", "english"].includes((0, common_js_1.str)(x.language).toLowerCase())) && !x.is_locked && !x.locked).map((x) => {
+            var _a, _b, _c;
+            const source = x.source === "user" ? "user" : "scraper";
+            return { id: source + ":" + (0, common_js_1.id)(x.id), number: (_a = (0, common_js_1.num)(x.chapter_number)) != null ? _a : -1, volume: (0, common_js_1.num)(x.volume_number), title: (0, common_js_1.str)(x.chapter_title) || void 0, language: "en", date: (0, common_js_1.date)(x.date_added), providers: (0, common_js_1.providers)((_c = (_b = x.group_name) != null ? _b : x.scanlator_name) != null ? _c : x.groups), webUrl: BASE + "/chapter/" + encodeURIComponent((0, common_js_1.id)(x.id)) + "?source=" + source };
+          }));
+        }
+        async getChapterPages(_contentId, chapterId) {
+          const match = /^(user|scraper):(.+)$/.exec(chapterId);
+          if (!match)
+            throw new Error("Unknown chapter");
+          const segment = match[1] === "user" ? "uploads" : "chapters";
+          const data = (0, common_js_1.row)(await (0, common_js_1.json)(await this.api.get("/api/" + segment + "/" + (0, common_js_1.pathId)(match[2]) + "/images")));
+          return (0, common_js_1.imagePages)(data.images, BASE);
+        }
+      };
+      __publicField(MangaDot, "info", (0, common_js_1.sourceInfo)("en.mangadot", "MangaDot", BASE));
+      exports.default = MangaDot;
+    }
+  });
+
+  // __temp__/wrappers/en.mangadot.js
+  var require_en_mangadot = __commonJS({
+    "__temp__/wrappers/en.mangadot.js"(exports) {
+      init_Buffer();
+      init_process();
+      var runtime = require_runtime();
+      var sourceModule = require_en();
+      var cls = runtime.resolveDefaultExport(sourceModule);
+      exports.SourceMetadata = { "id": "en.mangadot", "name": "MangaDot", "website": "https://mangadot.net", "version": 1, "languages": ["en"], "rating": 3, "minSupportedAppVersion": "7.2.1" };
+      exports.SourceConfiguration = null;
+      exports.bootstrap = function bootstrap() {
+        var args = null;
+        return runtime.instantiateSource(cls, args ? { args } : void 0);
+      };
+    }
+  });
+  return require_en_mangadot();
+})();
