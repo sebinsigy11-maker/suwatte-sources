@@ -1,0 +1,8 @@
+{
+  "name": "sebin-suwatte-sources",
+  "private": true,
+  "version": "1.0.0",
+  "suwatte": {"listName": "Sebin's Suwatte Sources"},
+  "scripts": {"build": "suwatte build", "test": "node --test tests/sources.test.cjs"},
+  "devDependencies": {"@suwatte/toolchain": "1.3.0", "typescript": "^5.9.3"}
+}
